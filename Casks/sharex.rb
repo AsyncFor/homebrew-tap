@@ -1,9 +1,9 @@
 cask "sharex" do
   arch arm: "arm64", intel: "x64"
 
-  version "22.5.0.8"
-  sha256 arm:   "07a5b0e3bc50c1cb6cea9888498b197a99956bc18134b5392c76b2166a51ab98",
-         intel: "8b5b54839c9021727dbb78187b8d0abc9aff2b7f673a035b9c8585044fb180dd"
+  version "22.5.0.9"
+  sha256 arm:   "cb741399e1316ac140cfaf29f48e13ee66c21ec3ea18c9a38e6b2e3a5acb6ea7",
+         intel: "550863732fa3a3a521143b3cc7149f22b214e6af61bf761c737795c9a00b0c7f"
 
   url "https://github.com/AsyncFor/ShareOSX/releases/download/macos-v#{version}/ShareX-#{version}-macos-#{arch}.zip"
   name "ShareX"
