@@ -20,6 +20,15 @@ cask "sharex" do
 
   app "ShareX.app"
 
+  # The app is signed ad hoc and not notarized, so Gatekeeper would refuse to
+  # open it while it is marked as downloaded.
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/ShareX.app"],
+        writable_paths: ["ShareX.app"],
+        writable_base:  :appdir
+  end
+
   uninstall quit: "com.getsharex.ShareX"
 
   zap trash: [
@@ -29,9 +38,8 @@ cask "sharex" do
   ]
 
   caveats <<~EOS
-    ShareX is not notarized by Apple, so macOS blocks it the first time.
-    Open it once, then choose "Open Anyway" in
-    System Settings > Privacy & Security.
+    ShareX is not notarized by Apple. This cask removes the quarantine mark
+    after installing, so macOS opens it without its usual check.
 
     ShareX's built-in screen recorder needs macOS 14 or newer.
     Settings and screenshots stay in ~/Documents/ShareX.
