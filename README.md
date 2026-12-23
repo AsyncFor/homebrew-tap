@@ -1,7 +1,9 @@
 # AsyncFor's Homebrew tap
 
 ```sh
-brew install --cask AsyncFor/tap/sharex
+brew tap asyncfor/tap
+brew trust --cask asyncfor/tap/sharex
+brew install --cask asyncfor/tap/sharex
 ```
 
 | Cask | What it is |
