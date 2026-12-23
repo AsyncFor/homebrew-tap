@@ -1,0 +1,36 @@
+name: Update casks
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  sharex:
+    name: ShareX
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Update ShareX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(.github/update-sharex.sh)"
+          if git diff --quiet; then
+            echo "Already at $version"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update ShareX to $version"
+          git push
